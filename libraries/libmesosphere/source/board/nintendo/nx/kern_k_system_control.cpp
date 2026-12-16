@@ -26,7 +26,7 @@ namespace ams::kern::board::nintendo::nx {
         constexpr size_t SecureSizeMax = util::AlignDown(512_MB - 1, SecureAlignment);
 
         /* EXPERIMENTAL: memory moved from the Applet pool to the Application pool (4GB arrangement only). */
-        constexpr size_t BigRamExtraApplicationMemory = 300_MB;
+        constexpr size_t BigRamExtraApplicationMemory = 256_MB;
 
         /* Global variables for panic. */
         constinit const volatile bool g_call_smc_on_panic = false;
