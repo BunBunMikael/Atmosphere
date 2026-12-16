@@ -1,0 +1,82 @@
+name: Build big-RAM Atmosphere
+
+# No branch filter on purpose: any push to a branch that contains this file runs it.
+# It can also be started by hand from the Actions tab (workflow_dispatch).
+on:
+  workflow_dispatch:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Atmosphère (big RAM)
+    runs-on: ubuntu-latest
+    container: devkitpro/devkita64:latest
+    timeout-minutes: 120
+    env:
+      DEVKITPRO: /opt/devkitpro
+    defaults:
+      run:
+        shell: bash
+    steps:
+      # Recipe copied from the fork's own working .github/workflows/main.yaml (master).
+      - name: Configure git safe directory
+        run: git config --global --add safe.directory "*"
+
+      - name: Install system dependencies
+        run: |
+          apt-get update
+          apt-get install -y zip unzip texinfo
+
+      - name: Checkout libnx
+        uses: actions/checkout@v7
+        with:
+          repository: switchbrew/libnx
+          path: build/libnx
+
+      - name: Checkout Atmosphère (this branch)
+        uses: actions/checkout@v7
+        with:
+          path: build/Atmosphere
+          fetch-depth: 0
+          fetch-tags: true
+          submodules: recursive
+
+      - name: Build libnx
+        working-directory: build/libnx
+        run: |
+          make -j$(nproc)
+          make install -j$(nproc)
+
+      - name: Build Atmosphère
+        working-directory: build/Atmosphere
+        run: |
+          make -C troposphere/daybreak
+          make -C troposphere/haze
+          make -C troposphere/reboot_to_payload
+          make -f atmosphere.mk dist-no-debug -j$(nproc)
+
+      - name: Collect results
+        run: |
+          mkdir -p result
+          AMS_ZIP=$(find build/Atmosphere/out -name 'atmosphere-*.zip' ! -name '*debug*' | head -n 1)
+          if [[ -z "${AMS_ZIP}" ]]; then
+            echo "::error::Can't find the atmosphere zip. Build output tree:"
+            find build/Atmosphere/out | head -80
+            exit 1
+          fi
+          cp "${AMS_ZIP}" result/
+          unzip -p "${AMS_ZIP}" atmosphere/package3 > result/package3
+          FUSEE=$(find build/Atmosphere/out -name 'fusee.bin' | head -n 1)
+          [[ -n "${FUSEE}" ]] && cp "${FUSEE}" result/fusee.bin
+          ls -lh result
+
+      - name: Upload build
+        uses: actions/upload-artifact@v7
+        with:
+          name: atmosphere-big-ram
+          path: result
+          if-no-files-found: error
+          retention-days: 14
