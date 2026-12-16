@@ -4,7 +4,6 @@
 
 ![License](https://img.shields.io/badge/License-GPLv2-blue.svg)
 [![Chat on Discord](https://img.shields.io/badge/Discord-5865f2?logo=discord&logoColor=white)](https://discordapp.com/invite/ZdqEhed)
-![Made with Notepad++](img/np++.png?raw=true)
 
 Atmosphère is a work-in-progress customized firmware for the Nintendo Switch.
 
@@ -49,4 +48,4 @@ In no particular order, we credit the following for their invaluable contributio
 * __jaames__ for designing and providing Atmosphère's graphical resources.
 * Everyone who submitted entries for Atmosphère's [splash design contest](https://github.com/Atmosphere-NX/Atmosphere-splashes).
 * _All those who actively contribute to the Atmosphère repository._
-* _Borntohonk for backporting memory patches to prior firmwares and overall contributiins to atmosphère
+* _Borntohonk for backporting memory patches to prior firmwares and overall contributions to atmosphère
