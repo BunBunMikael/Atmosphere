@@ -49,3 +49,4 @@ In no particular order, we credit the following for their invaluable contributio
 * __jaames__ for designing and providing Atmosphère's graphical resources.
 * Everyone who submitted entries for Atmosphère's [splash design contest](https://github.com/Atmosphere-NX/Atmosphere-splashes).
 * _All those who actively contribute to the Atmosphère repository._
+* _Borntohonk for backporting memory patches to prior firmwares and overall contributiins to atmosphère
